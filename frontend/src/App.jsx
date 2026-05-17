@@ -1,46 +1,79 @@
-import React from 'react'
-import { Routes,Route, UNSAFE_DataRouterStateContext  } from 'react-router-dom'
-import Home from './pages/home'
+import React, { useContext, useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
+
+import Home from './pages/Home'
 import Collections from './pages/Collections'
-import About from './pages/about'
-import Contact from './pages/contact'
-import Product from './pages/product'
-import Cart from './pages/cart'
-import Login from './pages/login'
+import About from './pages/About'
+import Contact from './pages/Contact'
+import Product from './pages/Product'
+import Cart from './pages/Cart'
+import Login from './pages/Login'
 import Placeorder from './pages/Placeorder'
-import Orders from './pages/orders'
-import Navbar from './components/Navbar'
-import LatestCollection from './components/LatestCollection'
-import Footer from './components/Footer'
-import Searchbar from './components/Searchbar'
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import Orders from './pages/Orders'
 import Verify from './pages/Verify'
 
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import Searchbar from './components/Searchbar'
+import TryOn from './components/TryOn.jsx'
+import ChatBotComponent from './components/ChatBoat.jsx'
+
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
+
+import { ShopContext } from './components/ShopContext.jsx'
 
 const App = () => {
+
+  const { showSearch } = useContext(ShopContext);
+
+  const [isChatOpen, setIsChatOpen] = useState(false);
+
   return (
+
     <div className='px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]'>
-       <ToastContainer />
-       <Navbar />
-       <Searchbar />
-       
+
+      <ToastContainer />
+
+      <Navbar setIsChatOpen={setIsChatOpen} />
+
+      {showSearch && <Searchbar />}
+
       <Routes>
-             <Route path='/' element={<Home/>} />
-            <Route path="/collection" element={<Collections />} />
-             <Route path='/About' element={<About/>} />
-             <Route path='/Contact' element={<Contact/>} />
-             <Route path='/Product/:ProductId' element={<Product/>} />
-             <Route path='/Cart' element={<Cart/>} />
-             <Route path='/Login' element={<Login/>} />
-             <Route path='/place_order' element={<Placeorder/>} />
-             <Route path='/orders' element={<Orders/>} />
-             <Route path='/verify' element={<Verify/>} />
+
+        <Route path='/' element={<Home />} />
+
+        <Route path='/collection' element={<Collections />} />
+
+        <Route path='/about' element={<About />} />
+
+        <Route path='/contact' element={<Contact />} />
+
+        <Route path='/product/:ProductId' element={<Product />} />
+
+        <Route path='/cart' element={<Cart />} />
+
+        <Route path='/login' element={<Login />} />
+
+        <Route path='/place_order' element={<Placeorder />} />
+
+        <Route path='/orders' element={<Orders />} />
+
+        <Route path='/verify' element={<Verify />} />
+
+        <Route path='/tryon' element={<TryOn />} />
 
       </Routes>
+
       <Footer />
+
+      <ChatBotComponent
+        isOpen={isChatOpen}
+        setIsOpen={setIsChatOpen}
+      />
+
     </div>
   )
 }
 
-export default App
+export default App   

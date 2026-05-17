@@ -56,11 +56,27 @@ const toggleSubCategory = (e) => {
 
 
  const applyFilter = () => {
+  if (!products || products.length === 0) return;
    let productsCopy = products ? products.slice() : [];
     
-     if(showSearch && search) {
-        productsCopy = productsCopy.filter(item => item.name.toLowerCase().includes(search.toLowerCase()))
-     }
+  if(search) {
+  const searchValue = search.toLowerCase().replace(/[-\s]/g,'');
+
+  productsCopy = productsCopy.filter(item => {
+    const name = (item.name || "").toLowerCase().replace(/[-\s]/g,'');
+    const category = (item.category || "").toLowerCase().replace(/[-\s]/g,'');
+    const sub = (item.subCategory || item.subcategory || "").toLowerCase().replace(/[-\s]/g,'');
+
+    return (
+      name.includes(searchValue) ||
+      category.includes(searchValue) ||
+      sub.includes(searchValue)
+    );
+  });
+
+
+}
+
 
   //  if(category.length > 0) {
   //     productsCopy = productsCopy.filter(item => Category.includes(item.category));
@@ -103,6 +119,7 @@ if(subCategory.length > 0){
 
   useEffect(()=>{
       applyFilter();
+      
       console.log(products);
   },[category,subCategory,search,showSearch,products])
 
@@ -190,7 +207,7 @@ if(subCategory.length > 0){
   )
 }
 
-export default Collections
+export default Collections  
 
 // import React, { useState, useContext, useEffect } from 'react'
 // import { ShopContext } from '../components/ShopContext';

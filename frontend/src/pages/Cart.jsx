@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+ import React, { useContext, useEffect, useState } from 'react';
 import { ShopContext } from '../components/ShopContext';
 import Title from '../components/Title';
 import { assets } from '../assets/assets';
@@ -105,4 +105,4 @@ const Cart = () => {
   );
 };
 
-export default Cart;
+export default Cart;  

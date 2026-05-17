@@ -9,7 +9,7 @@ const Footer = () => {
       <div className='flex flex-col sm:grid grid-cols-[3fr_1fr_1fr] gap-14 my-10'>
         
         <div>
-          <img src={assets.logo} className='mb-5 w-32' alt="" />
+          <img src={assets.logo} className='mb-5 w-36 logo' alt="" />
           <p className='w-full md:w-2/3 text-gray-600'>
             Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quod quasi consequatur aperiam odit accusamus saepe similique commodi veniam praesentium, voluptatum distinctio nostrum repudiandae velit maiores placeat aut nemo, asperiores ducimus aspernatur dignissimos explicabo, tempore architecto? Quis totam provident possimus ipsam id maiores officiis, esse eum accusantium soluta dolore, error commodi.
           </p>
@@ -47,4 +47,4 @@ const Footer = () => {
   )
 }
 
-export default Footer
+export default Footer;

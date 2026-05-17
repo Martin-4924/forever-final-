@@ -8,7 +8,10 @@ a.active hr{
 
 *{
     font-family: Outfit;
+    transition: background-color 0.3s, color 0.3s;
 }
+
+
 .prata-regular {
   font-family: "Prata", serif;
   font-weight: 400;
@@ -18,10 +21,175 @@ a.active hr{
   ::-webkit-scrollbar{
     display: none;
   }
+
+  .dark ::-webkit-scrollbar {
+  background: #111;
+}
   
 @media (max-width:640px) {
-    a.active{
-        background-color: black;
-        color: white;
-    }
+   a.active{
+    @apply bg-black text-white;
 }
+
+.dark a.active{
+    @apply bg-white text-black;
+}
+}
+
+/* 🌙 DARK MODE GLOBAL */
+
+body {
+  @apply bg-white text-black;
+}
+
+.dark body {
+  @apply bg-gray-900 text-white;
+}
+
+/* logo fix in dark  */
+ .dark img.logo {
+  filter: brightness(0) invert(1);
+} 
+
+/* SAFE LIGHT MODE RESET */
+html:not(.dark) :where(
+  div, section, main, header, footer, aside
+) {
+  background-color: white !important;
+}
+
+/* text reset */
+html:not(.dark) :where(
+  p, h1, h2, h3, h4, h5, h6, span, a
+):not(.rcb-chat-window *):not(.rcb-bot-message):not(.rcb-user-message) {
+  color: black !important;
+}
+
+/* 🔥 GLOBAL FORM FIX (DARK MODE) */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #1f2937 !important; /* gray-800 */
+  color: white !important;
+  border: 1px solid #374151 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* 🔥 BUTTONS (DEFAULT SAFE) */
+.dark button {
+  background-color: unset !important;
+  color: unset !important;
+}
+
+/* 🔥 LOGIN / SIGNUP SPECIAL FIX */
+.dark form,
+.dark form p,
+.dark form label,
+.dark form span,
+.dark form a {
+  color: white !important;
+}
+
+/* 👇 override only buttons inside form */
+.dark form button {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* CHATBOT FIX */
+
+.rcb-chat-window * {
+  color: black !important;
+}
+
+.rcb-bot-message {
+  background: black !important;
+  color: white !important;
+}
+
+.rcb-bot-message * {
+  color: white !important;
+}
+
+.rcb-user-message {
+  background: #e5e5e5 !important;
+  color: black !important;
+}
+
+.rcb-user-message * {
+  color: black !important;
+}
+
+.rcb-options button {
+  background: white !important;
+  color: black !important;
+  border: 1px solid black !important;
+}
+
+.rcb-options button:hover {
+  background: black !important;
+  color: white !important;
+}
+
+.rcb-input-area textarea {
+  color: black !important;
+  background: white !important;
+}
+
+.rcb-input-area textarea::placeholder {
+  color: gray !important;
+}
+
+.rcb-header {
+  background: black !important;
+  color: white !important;
+}
+
+.rcb-header * {
+  color: white !important;
+}
+
+
+/* CHATBOT OPTIONS ROW FIX */
+
+.rcb-options {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  padding: 12px !important;
+}
+
+.rcb-options button {
+  width: fit-content !important;
+}
+ 
+ 
+/* FORCE START MESSAGE VISIBILITY (LIGHT MODE) */
+.rcb-chat-window [class*="start"],
+.rcb-chat-window [class*="message"] {
+  color: #111 !important;
+}
+
+/* DARK MODE */
+html.dark .rcb-chat-window [class*="start"],
+html.dark .rcb-chat-window [class*="message"] {
+  color: #fff !important;
+}
+
+.rcb-start-message {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.rcb-send-button,
+.rcb-send-button svg {
+  color: white !important;
+  fill: white !important;
+  background: black !important;
+}
+

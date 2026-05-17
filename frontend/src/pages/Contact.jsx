@@ -1,4 +1,4 @@
-import React from 'react'
+ import React from 'react'
 import Title from '../components/Title';
 import NewsletterBox from '../components/NewsletterBox';
 import { assets } from '../assets/assets';
@@ -25,4 +25,4 @@ const Contact = () => {
   )
 }
 
-export default Contact;
+export default Contact; 
